@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { SiteLayout } from '@/components/layout/SiteLayout'
 import { SplashScreen } from '@/components/layout/SplashScreen'
@@ -60,6 +61,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <SiteLayout>{children}</SiteLayout>
         </Providers>
+        {/* Cloudflare Web Analytics — production only, so local dev visits aren't counted. */}
+        {process.env.NODE_ENV === 'production' && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "5a4190ca2c5d48dfa6632e68857a7484"}'
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   )
